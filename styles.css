@@ -1,0 +1,850 @@
+/*
+  Базовые переменные для унификации стилей
+  — Использование CSS Custom Properties (переменных) упрощает поддержку цветовой палитры и анимаций
+  — Применяются в компонентах сайта (меню, кнопки, тени)
+*/
+:root {
+    --primary-color: #2c3e50; /* Темно-серый цвет основного интерфейса */
+    --secondary-color: #3498db; /* Акцентный синий цвет для кнопок/ссылок */
+    --accent-color: #e74c3c; /* Красный для выделения ошибок/важных элементов */
+    --text-color: #333; /* Основной цвет текста */
+    --light-text: #777; /* Второстепенный текст (например, описания) */
+    --bg-color: #f8f9fa; /* Фоновый цвет сайта */
+    --white: #ffffff; /* Белый цвет для контраста */
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Тень для карточек */
+    --transition: all 0.3s ease; /* Переходы для анимаций */
+}
+
+/*
+  Универсальный сброс стилей
+  — Обеспечивает одинаковое отображение на всех браузерах
+  — box-sizing: border-box упрощает расчёты ширины/высоты элементов
+*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*
+  Базовые стили тела страницы
+  — Шрифт Poppins для современного дизайна
+  — flex-direction: column позволяет footer всегда прилипать к низу
+*/
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*
+  Сброс стилей ссылок и изображений
+  — text-decoration: none убирает подчеркивание ссылок
+  — object-fit: cover сохраняет пропорции изображений
+*/
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/*
+  Центрированный контейнер
+  — max-width: 1200px ограничивает ширину на больших экранах
+  — margin: 0 auto центрирует контент
+*/
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/*
+  Стили шапки сайта
+  — position: sticky обеспечивает фиксированное меню при прокрутке
+  — box-shadow улучшает восприятие разделов
+*/
+header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+/*
+  Расположение логотипа и меню
+  — flex для горизонтального выравнивания элементов
+  — z-index предотвращает наложение меню под другие элементы
+*/
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+/*
+  Логотип ателье
+  — transition для плавного эффекта при наведении
+  — white-space: nowrap предотвращает перенос текста на новую строку
+*/
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    white-space: nowrap;
+    z-index: 1002;
+    position: relative;
+    transition: var(--transition);
+}
+
+/*
+  Десктопное меню
+  — flex для горизонтального расположения ссылок
+  — gap задаёт равномерные отступы между пунктами
+*/
+.desktop-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+/*
+  Ссылки меню
+  — padding и border-radius создают визуальные кнопки
+  — transition для плавного изменения стилей
+*/
+.desktop-menu a {
+    color: var(--white);
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+/*
+  Активная ссылка и ховер-состояние
+  — Визуальное выделение текущей страницы
+  — Поддержка WCAG через контрастный цвет
+*/
+.desktop-menu a:hover,
+.desktop-menu a.active {
+    background-color: var(--secondary-color);
+}
+
+/*
+  Бургер-меню (мобильное)
+  — Отображается только на мобильных устройствах (через медиазапросы)
+  — span создают визуальные линии бургера
+*/
+.burger {
+    display: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+    z-index: 1003;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 24px;
+}
+
+.burger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--white);
+    transition: var(--transition);
+    transform-origin: left center;
+}
+
+/*
+  Анимация бургер-меню
+  — При клике линии превращаются в крестик
+  — transform-origin оптимизирует плавность анимации
+*/
+.burger.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(-2px);
+}
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+.burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(2px);
+}
+
+/*
+  Мобильное меню
+  — position: fixed обеспечивает полноэкранное меню
+  — overflow-y: auto позволяет скроллить длинное меню
+*/
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(44, 62, 80, 0.98);
+    z-index: 1001;
+    padding: 100px 20px 20px;
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*
+  Активное состояние мобильного меню
+  — display: flex включает меню при клике на бургер
+*/
+.mobile-menu.show {
+    display: flex;
+}
+
+.mobile-menu ul {
+    width: 100%;
+    max-width: 300px;
+    list-style: none;
+    margin-top: 60px;
+}
+
+.mobile-menu li {
+    margin-bottom: 15px;
+}
+
+.mobile-menu a {
+    display: block;
+    color: var(--white);
+    padding: 12px 15px;
+    font-size: 1.1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a.active {
+    background-color: var(--secondary-color);
+}
+
+/*
+  Основное содержимое
+  — flex: 1 заставляет main занимать всё свободное пространство
+  — margin-bottom разделяет секции
+*/
+main {
+    flex: 1;
+    padding: 40px 0;
+}
+
+section {
+    margin-bottom: 60px;
+}
+
+/*
+  Заголовки и текст
+  — Единая стилизация заголовков улучшает визуальную иерархию
+  — line-height улучшает читаемость
+*/
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    margin-bottom: 15px;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/*
+  Герой-секция
+  — background-image создаёт визуальный акцент
+  — linear-gradient улучшает читаемость белого текста
+*/
+.hero {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+/*  url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0 ') center/cover; */
+    color: var(--white);
+    padding: 100px 0;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/*
+  Дополнительные стили героя
+  — Явное указание белого цвета для контраста
+  — text-shadow улучшает читаемость на фоновых изображениях
+*/
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/*
+  Кнопки
+  — transition для плавных анимаций
+  — transform и box-shadow создают эффект "поднятия" при наведении
+*/
+.btn {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/*
+  Секция "О компании"
+  — section-description ограничивает ширину текста для лучшей читаемости
+  — achievements-grid адаптируется под разные экраны
+*/
+.about-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-description {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+.about-achievements {
+    margin: 60px 0;
+}
+
+.about-achievements h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.achievement-item {
+    background: var(--white);
+    padding: 30px 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.achievement-item:hover {
+    transform: translateY(-5px);
+}
+
+.achievement-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.achievement-text {
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+/*
+  Секция "Наша команда"
+  — grid-template-columns адаптируется под количество сотрудников
+  — border-radius и box-shadow создают визуальные карточки
+*/
+.team-section {
+    margin-top: 60px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--light-text);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.team-member {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.team-member:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.team-member img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    border: 3px solid var(--secondary-color);
+}
+
+.position {
+    font-weight: 500;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.experience {
+    font-size: 0.9rem;
+    color: var(--light-text);
+    margin-bottom: 15px;
+}
+
+.bio {
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+/*
+  Секция "Услуги"
+  — grid для адаптивной сетки услуг
+  — hover-эффекты улучшают пользовательский опыт
+*/
+.services-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.services-intro {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.service-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.05);
+}
+
+.service-content {
+    padding: 25px;
+}
+
+.service-content h3 {
+    margin-bottom: 15px;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    text-align: right;
+}
+
+/*
+  Галерея изображений
+  — grid для адаптивной сетки
+  — hover-эффект scale улучшает вовлеченность
+*/
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    aspect-ratio: 4/3;
+    transition: var(--transition);
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/*
+  Lightbox (галерея)
+  — position: fixed для модального окна
+  — transform и opacity для анимации появления
+*/
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    text-align: center;
+}
+
+.lightbox-img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: var(--white);
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 2001;
+    transition: color 0.3s ease;
+}
+
+.close-lightbox:hover {
+    color: var(--secondary-color);
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    color: var(--white);
+    font-size: 40px;
+    cursor: pointer;
+    padding: 20px;
+    transform: translateY(-50%);
+    z-index: 2001;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.prev {
+    left: 30px;
+}
+
+.next {
+    right: 30px;
+}
+
+/*
+  Контактная информация
+  — grid для адаптивного расположения карточек
+  — background-color и transition для визуальных эффектов
+*/
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.contact-card {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    margin-bottom: 15px;
+}
+
+.contact-list a {
+    color: var(--secondary-color);
+    transition: color 0.3s ease;
+}
+
+.contact-list a:hover {
+    color: #2980b9;
+}
+
+.contact-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.contact-social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: var(--white);
+    transition: opacity 0.3s;
+}
+
+.contact-social-links a:hover {
+    opacity: 0.9;
+}
+
+.contact-social-links .vk {
+    background-color: #4a76a8;
+}
+
+.contact-social-links .whatsapp {
+    background-color: #25D366;
+}
+
+.contact-social-links .instagram {
+    background-color: #E1306C;
+}
+
+.contact-social-links img {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+
+#map {
+    height: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 30px;
+    box-shadow: var(--shadow);
+}
+
+/*
+  Подвал
+  — flex для центрирования контента
+  — background-color соответствует цветовой палитре
+*/
+footer {
+    background: #2c3e50;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+footer p {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.social-links img {
+    width: 20px;
+    height: 20px;
+}
+
+/*
+  Адаптивные стили
+  — Брейкпоинты: 992px (планшет), 768px (мобильное меню), 480px (маленькие экраны)
+  — Уменьшение размеров текста и изменение сетки для мобильных устройств
+*/
+@media (max-width: 992px) {
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .desktop-menu {
+        display: none;
+    }
+    .burger {
+        display: flex;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    h2 {
+        font-size: 1.8rem;
+    }
+    .hero {
+        padding: 80px 0;
+    }
+    .hero p,
+    .section-description,
+    .services-intro {
+        font-size: 1rem;
+    }
+    .achievements-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .team {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.2rem;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+    .contact-social-links a {
+        width: 100%;
+    }
+}
